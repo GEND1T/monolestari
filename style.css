@@ -39,7 +39,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 5%;
+    padding: 0.8rem 5%;
     max-width: 1400px;
     margin: 0 auto;
 }
@@ -180,10 +180,6 @@ body {
     }
 }
 
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
 
 /* --- HERO SECTION (UPDATE GAMBAR) --- */
 .hero-section {
@@ -256,11 +252,7 @@ body {
     .wave-divider svg {
         height: 50px; /* Perkecil ombak di mobile */
     }
-}
-    /* =================================================================== */
-    /* =================================================================== */
-    /* =================================================================== */
-    /* =================================================================== */
+    }
     
     /* --- ABOUT SECTION --- */
     .about-section {
@@ -297,11 +289,6 @@ body {
     margin-bottom: 1.5rem;
     text-align: justify; /* Sesuai desain yang terlihat rapi di tengah */
 }
-
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
 
 /* --- PRODUCTS SECTION --- */
 .products-section {
@@ -343,8 +330,7 @@ body {
 .carousel-track {
     display: flex;
     gap: 1.5rem; /* Jarak antar kartu */
-    overflow-x: auto;
-    scroll-snap-type: x mandatory; /* Membuat geseran berhenti pas di kartu */
+    overflow-x: auto; /* Membuat geseran berhenti pas di kartu */
     scroll-behavior: smooth;
     padding: 1rem 0; /* Memberi ruang agar efek hover melayang tidak terpotong */
     width: 100%;
@@ -352,10 +338,12 @@ body {
     /* Menyembunyikan scrollbar bawaan browser agar terlihat rapi */
     scrollbar-width: none; /* Untuk Firefox */
     -ms-overflow-style: none; /* Untuk IE/Edge */
+    scroll-snap-type: x proximity;
 }
 
-.carousel-track::-webkit-scrollbar {
-    display: none; /* Untuk Chrome, Safari, Opera */
+
+.carousel-track.smooth-scroll {
+    scroll-behavior: smooth;
 }
 
 /* --- KARTU PRODUK --- */
@@ -386,10 +374,22 @@ body {
     transform: scale(1.1);
 }
 
+/* --- UPDATE PRODUK --- */
 .product-name {
     font-size: 1.2rem;
     color: #ffffff;
     font-weight: 700;
+    margin-bottom: 0.2rem; /* Menambahkan sedikit jarak bawah */
+    line-height: 1.2;
+}
+
+.product-alt-name {
+    display: block;
+    font-size: 0.85rem;
+    color: #87CEFA; /* Warna biru aksen yang elegan */
+    font-style: italic; /* Dibuat miring agar membedakan dari judul */
+    font-weight: 400;
+    letter-spacing: 1px;
 }
 
 /* --- TOMBOL GESER (ARROWS) --- */
@@ -463,10 +463,6 @@ body {
         gap: 1.5rem;
     }
 }
-    /* =================================================================== */
-    /* =================================================================== */
-    /* =================================================================== */
-    /* =================================================================== */
     
     /* --- REASONS SECTION --- */
     .reasons-section {
@@ -478,7 +474,7 @@ body {
         background-image: url('./asset/facilities-section.png');
         background-size: cover;
         background-position: left;
-        padding: 10rem 5%;
+        padding: 5rem 5%;
         text-align: center;
     }
 
@@ -562,15 +558,11 @@ body {
         background-image: url('./asset/facilities-section.png');
         background-size: cover;
         background-position: center;
-        padding: 10rem 5%;
+        padding: 2rem 5%;
         text-align: center;
     }
 }
 
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
 
 /* --- FOOTER SECTION --- */
 .site-footer {
@@ -656,6 +648,19 @@ body {
 .social-icon:hover {
     background-color: #3498db; /* Berubah biru saat di-hover */
     transform: translateY(-3px); /* Sedikit melayang */
+}
+
+/* --- UKURAN SVG SOCIAL MEDIA --- */
+.social-icon svg {
+    width: 20px; /* Ukuran proporsional dengan lingkaran */
+    height: 20px;
+    fill: currentColor; /* Akan otomatis mengikuti warna teks (putih) yang diatur di class .social-icon */
+    transition: transform 0.3s ease;
+}
+
+/* (Opsional) Membuat ikon sedikit berputar/membesar saat di-hover */
+.social-icon:hover svg {
+    transform: scale(1.15);
 }
 
 /* --- COPYRIGHT BAR --- */
@@ -751,11 +756,6 @@ body {
         /* Sesuaikan rasio atau tinggi untuk mobile jika perlu */
     }
 }
-
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
-/* =================================================================== */
 
 /* --- CONTACT SECTION --- */
 .contact-section {
@@ -981,4 +981,85 @@ body {
 .animate-on-scroll.show {
     opacity: 1;
     transform: translateY(0); /* Kembali ke posisi semula */
+}
+
+/* --- 3D FLIP CARD STYLING --- */
+.product-card {
+    flex: 0 0 calc(33.333% - 1rem);
+    perspective: 1000px; /* Memberikan efek 3D */
+    cursor: pointer;
+    background: transparent !important; /* Menghilangkan background lama */
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Sesuaikan tinggi kartu */
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Class ini akan ditambahkan via JS saat diklik */
+.product-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #1a1a1a7a, #071c24e3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #1a1a1a7a, #071c24e3); /* Warna biru laut dalam */
+    color: white;
+    text-align: left;
+}
+
+.card-back h3 {
+    color: #87CEFA;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.benefit-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.benefit-content li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    padding-left: 20px;
+    position: relative;
+}
+
+.benefit-content li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #25D366;
+}
+
+.tap-hint {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+    .product-card { flex: 0 0 100%; }
 }
